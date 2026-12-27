@@ -199,8 +199,11 @@ export function makeSky() {
     vertexShader: `varying vec3 vD; void main(){ vD = position; vec4 p = projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position = p.xyww; }`,
     fragmentShader: `varying vec3 vD; uniform sampler2D uNoise; uniform float uTime,uCirrus,uStars; uniform vec3 uLit; ${SKY_FN}
       float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-      // noise read with smooth interpolation: these streaks stretch one texel across half the sky
-      vec4 sn(vec2 u){ vec2 n = vec2(textureSize(uNoise,0)); u = u*n+.5; vec2 i = floor(u), f = u-i; f = f*f*f*(f*(f*6.-15.)+10.); return textureLod(uNoise,(i+f-.5)/n,0.); }
+      // noise read through a cubic B-spline: these streaks stretch one texel across half the sky
+      vec4 sn(vec2 u){ vec2 n = vec2(textureSize(uNoise,0)); u = u*n-.5; vec2 i = floor(u), f = u-i, g = 1.-f;
+        vec2 w0 = g*g*g/6., w1 = (4.-3.*f*f*(2.-f))/6., w3 = f*f*f/6., w2 = 1.-w0-w1-w3, a = w0+w1, b = w2+w3;
+        vec2 p = (i-.5+w1/a)/n, q = (i+1.5+w3/b)/n;
+        return (textureLod(uNoise,p,0.)*a.x+textureLod(uNoise,vec2(q.x,p.y),0.)*b.x)*a.y+(textureLod(uNoise,vec2(p.x,q.y),0.)*a.x+textureLod(uNoise,q,0.)*b.x)*b.y; }
       void main(){
         vec3 d = normalize(vD); vec3 c = skyCol(d);
         // cirrus: long dry-brush streaks on a plane high above, bent by slow noise
