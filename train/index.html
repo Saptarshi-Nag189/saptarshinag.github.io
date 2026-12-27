@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Chennai Mail · Saptarshi Nag</title>
+<meta name="description" content="Saptarshi Nag's résumé as a train journey you drive by scrolling: Kolkata, Pune, then Chennai and C-DAC, then the projects.">
+<meta name="theme-color" content="#0f5fc4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd21f'/%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%231c1a1e' stroke-width='2'/%3E%3Ctext x='16' y='22' font-family='Arial Narrow,Arial' font-weight='700' font-size='16' text-anchor='middle' fill='%231c1a1e'%3ESN%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.className = 'js';</script>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="train.css">
+<script src="../demos/_shared/sfx.js" defer></script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#kolkata">Skip to the résumé</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<p id="loading" aria-live="polite">Loading the line…</p>
+
+<header>
+  <a class="home" href="../index.html">Saptarshi Nag</a>
+  <button id="sound" type="button" aria-pressed="false"><span>Sound off</span></button>
+  <a class="cv" href="../saptarshi_nag_resume_nov_2026.pdf">Résumé PDF</a>
+</header>
+
+<main>
+
+<section id="start" class="stop">
+  <div class="card title">
+    <h1>Saptarshi Nag</h1>
+    <p>I'm a project engineer at C-DAC in Chennai, working on AI and IoT security. This is my résumé as a train ride, from college in Kolkata to the work I do now.</p>
+    <p class="cue"><strong class="only-ride">Scroll to drive the train</strong> <a href="#cdac">Go to my current job</a></p>
+  </div>
+</section>
+
+<section id="kolkata" class="stop" data-side="right">
+  <article class="card">
+    <h2><span>Kolkata</span> <small>2019 to 2023</small></h2>
+    <h3>B.Tech, Computer Science &amp; Engineering</h3>
+    <p class="where">Academy of Technology</p>
+    <p>I finished with a CGPA of 9.44 out of 10. A year later I took GATE 2024 in Data Science and AI, and came in at rank 1790, in the top 5%.</p>
+  </article>
+</section>
+
+<section id="pune" class="stop" data-side="left">
+  <article class="card">
+    <h2><span>Pune</span> <small>2023 to 2025</small></h2>
+    <h3>M.Tech, Computer Science &amp; Engineering (AI)</h3>
+    <p class="where">Defence Institute of Advanced Technology (DIAT), DRDO · CGPA 8.64 out of 10</p>
+    <h3>Two research internships at TIFR</h3>
+    <dl>
+      <dt>GMRT, Dec 2023 to Jan 2024</dt>
+      <dd>I rewrote the telescope's old C signal-filtering code to run on many cores. Processing time dropped from 120% of the real-time limit to 55%.</dd>
+      <dt>NCRA, Aug 2024 to Apr 2025</dt>
+      <dd>For my M.Tech project I built a small ResNet1D (74k parameters) that finds powerline interference in raw telescope data. It scored 0.998 F1 across 63 annotated recordings.</dd>
+    </dl>
+  </article>
+</section>
+
+<section id="cdac" class="stop short" data-side="left">
+  <article class="card">
+    <h2><span>Chennai</span> <small>July 2025 to now</small></h2>
+    <h3>Project Engineer, AI Research &amp; IoT Security</h3>
+    <p class="where">C-DAC, Centre for Development of Advanced Computing</p>
+    <p>We're building a Zero Trust platform for IoT networks, where no device is trusted just because it's connected. Since May 2026 I've led the nine-member team behind it, and I interview engineers who want to join.</p>
+    <p>I built the engine that scores each device's trust. It takes policy decisions from OPA and weighs them pillar by pillar.</p>
+  </article>
+</section>
+
+<section id="detection" class="stop short" data-side="left">
+  <article class="card">
+    <h2><span>Chennai</span> <small>C-DAC</small></h2>
+    <h3>Detecting attacks on Wi-Fi and Bluetooth</h3>
+    <p>My detector runs from packet capture to live alert. It sorts six kinds of Wi-Fi management-frame attack in two stages.</p>
+    <ul class="figures">
+      <li><b>90.86%</b> accuracy at level 1</li>
+      <li><b>96.97%</b> accuracy at level 2</li>
+      <li><b>63</b> features I engineered from raw captures</li>
+      <li><b>32.2%</b> less offline processing time</li>
+    </ul>
+  </article>
+</section>
+
+<section id="platform" class="stop short" data-side="right">
+  <article class="card">
+    <h2><span>Chennai</span> <small>C-DAC</small></h2>
+    <h3>Securing the platform and shipping it</h3>
+    <ul>
+      <li>Role-based access, FIDO2 passkeys, single-use enrolment tokens, CSRF protection, a Content Security Policy and four least-privilege database roles.</li>
+      <li>Deployed to a cloud server over HTTPS with Docker, with the gateway services shipped as Debian packages.</li>
+      <li>A prototype that drafts security policies with an LLM. It can only name registered devices, and fixed rules check every draft, which limits prompt injection.</li>
+    </ul>
+  </article>
+</section>
+
+<section id="papers" class="stop" data-side="right">
+  <article class="card">
+    <h2><span>Papers</span> <small>Four, two as first author</small></h2>
+    <ul class="papers">
+      <li>A Multi-Stage Framework for Detection of Wi-Fi Management Frame Attacks <small>ETTIS 2026, Noida</small></li>
+      <li>Towards Statistical and Deep Learning Approach for Automated Powerline RFI Identification at GMRT <small>IEEE SPACE 2026, Bengaluru</small></li>
+      <li>Protocol-Aware Continuous Monitoring and Anomaly Detection in IoT Networks <small>IEEE IoTaIS 2025, Bali</small></li>
+      <li>A Comprehensive Survey on Zero Trust Architecture in IoT Networks <small>IEEE IoTaIS 2025, Bali</small></li>
+    </ul>
+  </article>
+</section>
+
+<section id="aro" class="stop" data-side="left">
+  <article class="card">
+    <h2><span>ARO</span> <small>Multi-agent LLM system</small></h2>
+    <h3>Autonomous Research Operator</h3>
+    <p>Seven LangGraph agents take a research question from plan to synthesis, searching five engines along the way. One of them is a skeptic. Every claim is tied to a source and given a confidence score.</p>
+    <p>It saves its state after every step, so a run can pick up after a crash or wait for a person. It also works as an MCP server, and CI blocks any change that fails its LangSmith evals.</p>
+    <p class="meta">Python, LangGraph, ChromaDB, Docker, React<br><a href="https://github.com/Saptarshi-Nag189/ARO">ARO on GitHub</a></p>
+  </article>
+</section>
+
+<section id="omni" class="stop" data-side="right">
+  <article class="card">
+    <h2><span>Omniscience Pro</span> <small>Local RAG</small></h2>
+    <h3>Answers from your own files, offline</h3>
+    <p>It runs on local Ollama models and answers over code, documents, SQL databases, papers, images and web search. It also accepts OpenAI, Anthropic and Gemini keys.</p>
+    <p>A separate version, omniscience-cyber, is for authorised penetration testing. It plans which tools to run within an agreed scope, checks its answers with a second model, and logs every action to a tamper-evident audit trail.</p>
+    <p class="meta">Python, LangChain, ChromaDB, Ollama, Streamlit<br><a href="https://github.com/Saptarshi-Nag189/omniscience_pro">Omniscience Pro on GitHub</a></p>
+  </article>
+</section>
+
+<section id="yard" class="stop" data-side="left">
+  <article class="card">
+    <h2><span>Workshop</span> <small>Two more projects</small></h2>
+    <h3>F1 tyre degradation and race strategy</h3>
+    <p>It estimates how fast a tyre loses lap time, then simulates race strategies to suggest when to pit. The data covers 68 race sessions (75k laps, 2022 to 2024), with a full season held out for testing.</p>
+    <p class="meta">Python, XGBoost, Optuna, Flask, Pandas<br><a href="https://github.com/Saptarshi-Nag189/f1-tyre-degradation">F1 tyre degradation on GitHub</a></p>
+    <h3>Llama 3.2 fine-tuning</h3>
+    <p>I fine-tuned the 1B and 3B models on 21.5k interactions, then quantised them to 4-bit so they fit on a consumer GPU.</p>
+  </article>
+</section>
+
+<section id="skills" class="stop" data-side="right">
+  <article class="card">
+    <h2><span>Skills</span></h2>
+    <dl class="skills">
+      <dt>Languages and libraries</dt><dd>Python, SQL, Pandas, NumPy, SciPy, PyTorch, scikit-learn</dd>
+      <dt>LLM and AI systems</dt><dd>Machine learning, deep learning, LangGraph, LangChain, LangSmith, RAG, MCP, ChromaDB, Ollama</dd>
+      <dt>Engineering</dt><dd>Flask, REST APIs, Docker, Git, Linux</dd>
+      <dt>Systems and security</dt><dd>Zero Trust, OPA, role-based access control, FIDO2, parallel processing, latency optimisation</dd>
+      <dt>People</dt><dd>Team leadership</dd>
+    </dl>
+  </article>
+</section>
+
+<section id="end" class="stop last" data-side="left">
+  <article class="card">
+    <h2><span>Journey’s end</span></h2>
+    <p>If you'd like to talk about any of this, write to me.</p>
+    <ul class="links">
+      <li><a href="mailto:saptarshinag18@gmail.com">saptarshinag18@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/saptarshi18">LinkedIn</a></li>
+      <li><a href="https://github.com/Saptarshi-Nag189">GitHub</a></li>
+      <li><a href="../saptarshi_nag_resume_nov_2026.pdf">Résumé PDF</a></li>
+    </ul>
+    <p class="meta"><a href="../index.html">Portfolio home</a> <a href="../demos/index.html">Other versions</a></p>
+  </article>
+</section>
+
+</main>
+
+<nav id="line" aria-label="Stops">
+  <ol>
+    <li><a href="#kolkata" data-from="0" data-to="1">Kolkata</a></li>
+    <li><a href="#pune" data-from="2" data-to="2">Pune</a></li>
+    <li><a href="#cdac" data-from="3" data-to="6">Chennai</a></li>
+    <li><a href="#aro" data-from="7" data-to="7">ARO</a></li>
+    <li><a href="#omni" data-from="8" data-to="8">Omniscience</a></li>
+    <li><a href="#yard" data-from="9" data-to="10">Workshop</a></li>
+    <li><a href="#end" data-from="11" data-to="11">End</a></li>
+  </ol>
+  <i id="marker" aria-hidden="true"></i>
+</nav>
+</body>
+</html>
