@@ -11,7 +11,7 @@ Contact: saptarshinag18@gmail.com · LinkedIn `/in/saptarshi18` · GitHub `Sapta
 
 - **`index.html`** (root) — classic terminal/brutalist homepage: hero, metrics strip,
   experience timeline, projects, publications, education, skills, a "~/play" section linking
-  the playable versions (`/wander/`, `/signal/`, `/light/`, `/demos/launch/`, `/demos/`), and contact.
+  the playable versions (`/train/`, `/wander/`, `/signal/`, `/light/`, `/demos/launch/`, `/demos/`), and contact.
 - **`/demos/`** — archive of 14 earlier "choose your experience" concepts (Terminal OS, Mission
   Control, Neural Graph, Signal Decode, Night Drive, Movie Premiere, 2D World, The Constellation,
   Liquid, Night Train, Abyss, Library, Elysium, Classic). `demos/index.html` is the chooser, with
@@ -24,6 +24,16 @@ Contact: saptarshinag18@gmail.com · LinkedIn `/in/saptarshi18` · GitHub `Sapta
   The nav bar is the page's only glass and darkens over dark sections. Every metric has a numbered
   footnote naming its project. Linked from the homepage's ~/play and featured in the archive. No
   shared chrome or sound, by design.
+- **`/train/`** — **THE CHENNAI MAIL**, the résumé as a scroll-driven train journey, featured first in
+  `~/play` and in the archive. Uses Wander's vendored Three.js. The look follows a reference video
+  (toon-painted red and cream train on a trestle over turquoise sea). `index.html` holds the résumé as
+  real HTML cards, one section per stop, and is a plain page without WebGL or JS. `main.js` maps
+  scroll to one number (the place on the line) and holds the shot list (`PLAN`); `world.js` builds the
+  line, stations, islands and time of day (`TOD`, keyed to x); `coach.js` the train; `paint.js` the
+  toon shading, sky, water mirror and post. `clouds.webp` was baked offline from self-shadowed
+  volumes. Quality steps down by itself when frames run long. Test hook: `?still` stops the loop, then
+  `__ride.draw(u)` renders place `u` (stop i standing = i to i+.5, running = i+.5 to i+1). **No
+  gimmicks at the stops:** the user would rather have no demo than a cringey one.
 - **`demos/_shared/sfx.js`** — shared synthesized Web Audio engine (zero audio files, all synth
   oscillators/noise). Used by demos, `/signal/`, and `/wander/`. Has ambient/projector/engine/
   chiptune/rain/clack/brook/wind/crickets/hum loops plus many named one-shots. Auto mute button,
@@ -94,7 +104,24 @@ CDNs don't load in the build sandbox, so this had to be vendored to be testable 
   failure. The happy path is untestable in the sandbox (CDN-blocked weights) — only the user
   can judge generation quality live. Model swap = one MODEL_ID constant.
 
-## Résumé facts (source of truth: the linked CV PDF, `saptarshi_resume_linkedin_2026.pdf`)
+## New résumé, 19 November 2026 (now the source of truth)
+
+`saptarshi_nag_resume_nov_2026.pdf`. **`/train/` already follows it; every other page still follows the
+older CV below, and bringing them in line (and swapping the linked PDF) is the next PR.** What changed:
+- **C-DAC:** leads the 9-member Zero Trust for IoT team since May 2026. 6 Wi-Fi attacks in two stages,
+  90.86% accuracy at level 1 and 96.97% at level 2, plus BLE detection. 63 features. Offline processing
+  time cut 32.2%. Trust-score engine from OPA decisions. RBAC, FIDO2 passkeys, CSRF, CSP. Docker over
+  HTTPS, Debian packages. An LLM policy-drafting prototype.
+- **NCRA:** a 74k-parameter ResNet1D for **powerline interference** (not pulsars), 0.998 F1 over 63
+  annotated recordings. **GMRT:** legacy C filtering code from 120% to 55% of the real-time threshold.
+- **ARO:** 7 LangGraph agents, five search engines, checkpoints, MCP server, LangSmith evals in CI.
+  **Omniscience Pro:** offline on Ollama, plus the omniscience-cyber variant. **F1:** 68 sessions, 75k
+  laps, a full season held out. Four papers, two as first author.
+- **Gone from it:** 70M+ samples, 50% latency cut, 86.78% macro F1, 7 attack classes, LoRa, Zigbee,
+  SPIFFE/SPIRE, mTLS, CUDA, CuPy, 4.1×, LSTM, PINNs, <50 ms, <500 ms, NetworkX, 16 vulnerabilities, C++.
+- **Llama 3.2** is gone too, but the user chose to keep a short mention of it on the train.
+
+## Résumé facts (the older CV, `saptarshi_resume_linkedin_2026.pdf`, still followed by the other pages)
 
 **The site says only what the CV says.** The user decided this in October 2026, after an audit
 found the site claiming things the CV doesn't: <1 ms per window, SHAP, SQL pipelines and

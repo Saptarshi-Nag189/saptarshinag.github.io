@@ -7,6 +7,9 @@ JavaScript, with no build step and no framework, served by GitHub Pages.
 
 - **Portfolio:** [saptarshi-nag189.github.io/saptarshinag.github.io](https://saptarshi-nag189.github.io/saptarshinag.github.io/).
   The main site, with experience, projects, publications, education, skills and contact.
+- **The Chennai Mail:** [/train](https://saptarshi-nag189.github.io/saptarshinag.github.io/train/).
+  His résumé as a train ride controlled by scrolling: Kolkata, Pune, Chennai, then the projects, with the
+  day passing on the way. Without WebGL or JavaScript the same cards read as a plain page.
 - **The Wander:** [/wander](https://saptarshi-nag189.github.io/saptarshinag.github.io/wander/).
   A 3D walk through eight small worlds. The doors open onto parts of his work, six machines inside
   actually run, and a fairy answers questions about him.
@@ -28,13 +31,14 @@ JavaScript, with no build step and no framework, served by GitHub Pages.
 ## Facts
 
 Every fact on the site comes from the CV linked from the homepage, and every metric names the
-project it came from. To change one, edit the CV first, then the content files: `index.html`,
+project it came from. The Chennai Mail already uses the newer CV,
+`saptarshi_nag_resume_nov_2026.pdf`; the other pages are still to be moved over. To change one, edit the CV first, then the content files: `index.html`,
 `wander/twin-data.js`, `signal/acts.js`, `light/ledger.js`, `light/twin.js`, and the demos.
 
 ## Stack
 
 - HTML, CSS and vanilla JavaScript. There's a raw WebGL2 fluid simulation in Liquid.
-- Three.js r162, vendored, for The Wander. The Constellation loads Three.js from jsDelivr.
+- Three.js r162, vendored, for The Wander and The Chennai Mail. The Constellation loads Three.js from jsDelivr.
 - Babylon.js 9.26 and its glTF2 loader, vendored, for The Long Light, plus one rigged character
   credited in `light/assets/CREDITS.md`.
 - Canvas 2D scenes, and a Web Audio sound engine that synthesises every sound (no audio files).
